@@ -1,0 +1,165 @@
+﻿@{
+	ViewData["Title"] = "Dashboard – Home";
+}
+
+<div class="container dashboard">
+
+	<header class="hero mt-4">
+		<h1 class="main-title">Dashboard Financeiro</h1>
+		<p class="main-subtitle">Visualização clara e moderna do seu fluxo mensal.</p>
+	</header>
+
+	<!-- Cards Resumo -->
+	<div class="row g-4 mt-4">
+
+		<div class="col-md-4">
+			<div class="card-modern">
+				<p class="label">Entradas</p>
+				<h2 class="value positive">R$ 8.500,00</h2>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card-modern">
+				<p class="label">Saídas</p>
+				<h2 class="value negative">R$ 4.200,00</h2>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card-modern highlight">
+				<p class="label">Saldo</p>
+				<h2 class="value neutral">R$ 4.300,00</h2>
+			</div>
+		</div>
+	</div>
+
+	<!-- Gráfico Moderno -->
+	<div class="chart-box mt-5 p-4">
+		<h4 class="chart-title">Fluxo de Caixa - Últimos Dias</h4>
+		<canvas id="myChart" height="110"></canvas>
+	</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+	const ctx = document.getElementById('myChart').getContext('2d');
+
+	const myChart = new Chart(ctx, {
+		type: 'line',
+		data: {
+			labels: ['01', '05', '10', '15', '20', '25', '30'],
+			datasets: [{
+				label: 'Fluxo de Caixa',
+				data: [800, 1200, 1600, 2500, 3100, 3800, 4300],
+				borderColor: '#8ECDF3',    // azul bebê
+				backgroundColor: 'rgba(142, 205, 243, 0.25)',
+				borderWidth: 4,
+				tension: 0.45,
+				pointRadius: 6,
+				pointBackgroundColor: '#fff',
+				pointBorderColor: '#8ECDF3',
+				pointBorderWidth: 3,
+			}]
+		},
+		options: {
+			plugins: {
+				legend: { display: false }
+			},
+			scales: {
+				y: {
+					beginAtZero: false,
+					grid: { color: "rgba(190,220,240,0.3)" }
+				},
+				x: {
+					grid: { display: false }
+				}
+			}
+		}
+	});
+</script>
+
+<style>
+	body {
+		background: linear-gradient(135deg, #F7FBFF, #EBF5FF);
+		font-family: 'Segoe UI', sans-serif;
+	}
+
+	/* Título */
+	.main-title {
+		font-size: 2.0rem;
+		font-weight: 800;
+		color: white;
+		margin-bottom: 5px;
+		letter-spacing: -1px;
+	}
+
+	.main-subtitle {
+		font-size: 1.15rem;
+		color: white;
+	}
+
+	/* Cards modernos */
+	.card-modern {
+		padding: 28px;
+		border-radius: 20px;
+		background: rgba(255, 255, 255, 0.55);
+		backdrop-filter: blur(14px);
+		border: 1px solid rgba(255,255,255,0.8);
+		box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+		transition: .3s ease;
+	}
+
+		.card-modern:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 12px 25px rgba(0,0,0,0.13);
+		}
+
+	.label {
+		font-size: .9rem;
+		text-transform: uppercase;
+		font-weight: 600;
+		color: #6A7C8C;
+	}
+
+	.value {
+		font-size: 2rem;
+		font-weight: 700;
+		margin-top: 5px;
+	}
+
+	.positive {
+		color: #3AA884;
+	}
+
+	.negative {
+		color: #D66B6B;
+	}
+
+	.neutral {
+		color: #2A6F9B;
+	}
+
+	.highlight {
+		border: 1px solid #8ECDF3;
+		box-shadow: 0 0 18px rgba(142, 205, 243, 0.6);
+	}
+
+	/* Gráfico */
+	.chart-box {
+		background: #fff;
+		border-radius: 20px;
+		border: 1px solid #d9ecff;
+		box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+	}
+
+	.chart-title {
+		font-weight: 700;
+		color: #2A6F9B;
+		margin-bottom: 15px;
+	}
+
+</style>
+
